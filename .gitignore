@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+npm-debug.log*
+.tasks/
+PROCESS_AND_AUTOMATION_ROADMAP.md
+automation_control_plane_plan.json

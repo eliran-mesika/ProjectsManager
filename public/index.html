@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Project Command Deck</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">GitHub Project Command Deck</p>
+          <h1>GitHub Portfolio Dashboard</h1>
+          <p class="hero-text">
+            Live portfolio coverage for your Projects, active pull requests, blockers, and stale work across GitHub.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="refreshButton" class="action-button">Refresh now</button>
+          <label class="toggle">
+            <input id="closedToggle" type="checkbox" />
+            <span>Show closed projects</span>
+          </label>
+          <p id="syncStatus" class="sync-status">Connecting to GitHub...</p>
+        </div>
+      </header>
+
+      <section class="overview-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Project Snapshot</h2>
+            <p>Quick project-by-project scan before you dive into the full cards below.</p>
+          </div>
+          <p id="overviewCountLabel">Loading project snapshot...</p>
+        </div>
+        <div id="overviewGrid" class="overview-grid"></div>
+      </section>
+
+      <section id="summary" class="summary-grid"></section>
+
+      <section class="notes-panel">
+        <div class="panel-header">
+          <h2>How this maps data</h2>
+        </div>
+        <ul id="notesList" class="notes-list"></ul>
+      </section>
+
+      <section class="main-grid">
+        <div class="projects-column">
+          <div class="section-heading">
+            <h2>Projects</h2>
+            <p id="projectCountLabel">Loading projects...</p>
+          </div>
+          <div id="projectsGrid" class="projects-grid"></div>
+        </div>
+
+        <aside class="side-column">
+          <div class="side-panel">
+            <div class="panel-header">
+              <h2>Unmapped Open PRs</h2>
+              <p>Open PRs in your repos that are not currently matched to a Project by repository.</p>
+            </div>
+            <div id="unmappedPrs" class="stack-list"></div>
+          </div>
+
+          <div class="side-panel">
+            <div class="panel-header">
+              <h2>Sync Warnings</h2>
+              <p>If anything fails to load, it will show up here.</p>
+            </div>
+            <div id="errorList" class="stack-list"></div>
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    <template id="summaryCardTemplate">
+      <article class="summary-card">
+        <p class="summary-label"></p>
+        <p class="summary-value"></p>
+        <p class="summary-subtext"></p>
+      </article>
+    </template>
+
+    <template id="overviewCardTemplate">
+      <article class="overview-card">
+        <div class="overview-card-top">
+          <div>
+            <p class="overview-kicker"></p>
+            <h3 class="overview-title"></h3>
+          </div>
+          <div class="overview-links">
+            <span class="status-badge overview-status-badge"></span>
+            <a class="overview-detail-link">Details</a>
+            <a class="overview-project-link" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </div>
+
+        <p class="overview-meta"></p>
+        <div class="overview-stats"></div>
+        <div class="overview-alerts"></div>
+      </article>
+    </template>
+
+    <template id="projectCardTemplate">
+      <article class="project-card">
+        <div class="project-card-top">
+          <div>
+            <p class="project-kicker"></p>
+            <h3 class="project-title"></h3>
+          </div>
+          <div class="project-actions">
+            <span class="status-badge project-status-badge"></span>
+            <a class="project-link" target="_blank" rel="noreferrer">Open Project</a>
+          </div>
+        </div>
+
+        <p class="project-description"></p>
+        <p class="project-meta-line"></p>
+
+        <div class="project-progress">
+          <div class="project-progress-bar">
+            <span class="project-progress-fill"></span>
+          </div>
+          <p class="project-progress-text"></p>
+        </div>
+
+        <div class="stat-grid"></div>
+
+        <div class="chip-section">
+          <p class="section-label">Repositories</p>
+          <div class="repo-chips"></div>
+        </div>
+
+        <div class="chip-section">
+          <p class="section-label">PR Signals</p>
+          <div class="pr-signal-chips"></div>
+        </div>
+
+        <div class="chip-section">
+          <p class="section-label">Alerts</p>
+          <div class="alert-chips"></div>
+        </div>
+
+        <div class="project-columns">
+          <div>
+            <p class="section-label">Latest PRs</p>
+            <div class="project-pr-list stack-list compact"></div>
+          </div>
+          <div>
+            <p class="section-label">Recent items</p>
+            <div class="project-item-list stack-list compact"></div>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

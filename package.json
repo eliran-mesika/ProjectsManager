@@ -1,0 +1,9 @@
+{
+  "name": "github-project-command-deck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local dashboard for GitHub Projects and related open pull requests",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
